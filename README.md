@@ -24,6 +24,10 @@ The unpacked folder is committed so the skill is readable, diffable, and reviewa
 
 ## Install
 
+The easiest way to install is double-click the `dev-tutorial-voice.skill` file and this will open the skill in your default Claude app to install it.
+
+You can also install it manually:
+
 **Claude Code**
 
 ```bash
