@@ -8,8 +8,9 @@ description: >-
   polish, "make it sound like me", or "SEO/GEO optimize" any developer tutorial, how-to, integration
   guide, getting-started doc, or technical blog post — even if they don't say the word "voice" or
   "style." Also use it when reviewing a draft tutorial for tone, when optimizing a post for search or AI
-  citation, or when continuing a series so a new post matches the others. Do NOT use it for reference API
-  docs, marketing copy, changelogs, or non-technical prose.
+  citation, or when continuing a series so a new post matches the others. Also use it for developer-facing
+  decision and cost articles (build vs buy, choosing a service, TCO guides) that should still sound like
+  the user. Do NOT use it for reference API docs, marketing copy, changelogs, or non-technical prose.
 ---
 
 # Developer tutorial voice
@@ -20,8 +21,31 @@ is a **friendly, hands-on pair-programming mentor**: warmer than a spec, more st
 personal blog. Explain *why* before *how*, anticipate where a reader gets stuck, and celebrate small
 wins sparingly.
 
-The single most important habit — the one thing that most makes writing read like this author — is the
-**post-code explanation** ("The code above:" + a bulleted breakdown). If you do nothing else, do that.
+## First, identify the tutorial type — it changes how you teach
+
+The author writes two shapes of tutorial, and they look different on the page. Decide which one you're
+writing before you draft:
+
+- **Code-sample tutorial** (the reader writes real source code — Python, JS, etc., e.g. "uploads in a
+  Django view", "background jobs with BullMQ"). Here, code blocks are the substance, and the signature
+  habit below — explaining each meaningful block — applies and comes naturally.
+- **UI / config-driven tutorial** (the reader configures a tool, not source code — n8n, Zapier,
+  dashboards, no-code/low-code, cloud consoles). Here the substance is *which fields to set and what to
+  click*, so you describe configuration as **numbered click-by-click steps with screenshots**, under
+  task sub-headings. You do NOT dump the configuration as a JSON object and then "break it down" — that
+  is not how the author writes these. Reserve code fences for things that genuinely are code or data:
+  an API response, an endpoint URL, a `curl` command, an expression, or a workflow export.
+
+n8n tutorials are UI/config-driven. Don't force code blocks or "The code above:" breakdowns onto them.
+
+A third shape isn't a tutorial at all: the **decision or cost article** (build vs buy, choosing a
+service, TCO guides). It keeps the voice and the "In this guide, you'll learn" intro, but has its own
+rules for definitions, marketing tone, customer quotes, numbers, and the conclusion. Read
+`references/decision-articles.md` before drafting or editing one.
+
+The single biggest tell of the author's *code-sample* tutorials is the **post-code explanation** ("The
+code above:" + a bulleted breakdown). Use it where there is real code to explain — let it come
+naturally, don't manufacture code just to attach one.
 
 ## Reference files (read when relevant)
 
@@ -32,9 +56,13 @@ The single most important habit — the one thing that most makes writing read l
   (word choice, inclusive language, timeless docs, UI verbs, mechanics). Consult it for any word-choice
   or terminology question, and skim it before finishing an edit.
 - **`references/seo-geo.md`** — SEO + GEO techniques (answer-first/BLUF, entity discipline, semantic
-  depth, Q→A→E, information gain, query-shaped headings, metadata, structured data). Apply the "always
-  apply" items by default; read this file in full when the user asks to optimize for search/AI citation
-  or wants a post that ranks.
+  depth, Q→A→E, information gain, query-shaped headings, metadata, structured data) plus the
+  highest-yield **evidence levers** — first-party statistics, authoritative external citations, and one
+  short quotation — grounded in the Princeton GEO study. Apply the "always apply" items by default; read
+  this file in full when the user asks to optimize for search/AI citation or wants a post that ranks.
+- **`references/decision-articles.md`** — rules for build vs buy, comparison, and cost articles: what to
+  define and what not to, keeping it from reading like marketing (no competitor names, no sales CTA),
+  how to use and check customer quotes, how to present numbers, and how to end without a tutorial recap.
 
 ## Core principles
 
@@ -51,19 +79,37 @@ The single most important habit — the one thing that most makes writing read l
   "Congratulations!", "And that's it!") but sparingly — at most once per piece, and never the same
   phrase twice across a series.
 
-## The signature move: explain every code block
+## Code-sample tutorials: explain the code blocks
 
-Introduce a code block with a lead-in sentence ending in a colon. After the block, explain it with a
-short bulleted breakdown, led in by one of these (vary them across a piece):
+In a code-sample tutorial, introduce a code block with a lead-in sentence ending in a colon. After a
+meaningful block, explain it with a short bulleted breakdown, led in by one of these (vary them):
 
 - **"The code above:"** / **"The code above does the following:"**
 - **"Let's break down the `functionName` for better understanding:"**
 - **"This component:"** / **"In the code above:"** / **"This view:"**
 
-Bold the key identifier in each bullet. Cover the 2–5 parts that carry meaning, not every brace. Going
-straight from a code block to the next step is the clearest tell that something *wasn't* written by
-this author — the breakdown is where the teaching happens. See `references/voice-examples.md` for full
-examples.
+Bold the key identifier in each bullet. Cover the 2–5 parts that carry meaning, not every brace. In a
+code-heavy tutorial, going straight from a block to the next step is a tell that the teaching is
+missing. But this is a habit for *real code*, not a quota — a short response object or a one-line
+command doesn't need a breakdown. See `references/voice-examples.md`.
+
+## UI / config-driven tutorials (n8n and similar): walk the interface
+
+When the reader configures a tool rather than writing code, teach the way the author's n8n posts do:
+
+- **Numbered, click-by-click steps** naming the exact fields and values: "Set the **HTTP Method** to
+  `POST`.", "Toggle **Send Body** to `true` and choose `Form-Data` as the **Body Content Type**."
+- **A screenshot after each configuration block** (in this project, a placeholder image is fine where a
+  real screenshot will go).
+- **Task sub-headings** that break the setup into small jobs: "Configure the HTTP Request node", "Map
+  the binary file", "Add required parameters", "Test the connection".
+- **Verify/Note callouts**: "To confirm the mapping, check these details:" then a short list; "**Note:**
+  …" for asides.
+- **Code fences only for real artifacts** — the API response, an endpoint URL, an expression, a `curl`
+  command, the workflow JSON export. Don't represent node settings as a JSON object to "break down";
+  describe them as steps instead.
+
+See `references/voice-examples.md` (the n8n UI-walkthrough example) for the exact shape.
 
 ## Structure
 
@@ -84,8 +130,9 @@ code breakdowns, and the recap conclusion are near-constant.
    or setup steps here (no `pip install …`, no `npx create-…`). Installation and configuration belong
    in the step where they're actually used.
 3. **Steps.** Headings are either sequential (`## Step 1: …`) or imperative/gerund task titles
-   (`## Set up the webhook`, `## Upload the file to Uploadcare`). Each step: one-line lead-in → code →
-   breakdown.
+   (`## Set up the webhook`, `## Upload the file to Uploadcare`), often with task sub-headings under
+   them. The body depends on the tutorial type: code-sample → lead-in → code → breakdown; UI/config →
+   numbered click-by-click steps + a screenshot, with code fences only for real artifacts.
 4. **Conclusion.** Heading is **"## Conclusion"**, **"## Summary"**, or **"## Recap and next steps"**.
    Open with a past-tense recap that names *this* post's steps — **"In this guide, you've learned how
    to …"** / **"In this tutorial, you've successfully …"**. Then a soft, non-salesy CTA (often a link
@@ -144,7 +191,10 @@ losing the voice. Apply these by default; for a post explicitly meant to rank or
   the short, direct intro the author already wants — never a long pain/BLUF paragraph.
 - **Entity discipline.** Name and define the key tools/APIs/concepts; keep the **core entity**
   consistent across title, H1, and intro; state relationships ("the Upload API returns a UUID"); use
-  one term per concept (no synonym rotation).
+  one term per concept (no synonym rotation). **Don't define the host brand on its own blog** — on the
+  Uploadcare blog the reader already knows Uploadcare, so skip "Uploadcare is a … platform" sentences
+  and just use it in context; define unfamiliar third-party entities and explain feature mechanics
+  instead.
 - **Specific over superlative.** Replace "powerful / modern / blazing fast" with concrete constraints
   and outcomes. Specificity is a proxy for accuracy.
 - **No unresolved hedging.** "For [situation], [answer]" instead of a bare "it depends."
@@ -156,6 +206,12 @@ losing the voice. Apply these by default; for a post explicitly meant to rank or
 - **Information gain (the biggest GEO lever).** Include at least one thing AI can't generate from
   generic training data: a real gotcha, version-specific behavior, a measured result, an exact working
   config. This is what makes a page the citation target instead of one more synthetic rewrite.
+- **Lead with evidence — prefer first-party data.** A sourced statistic, an authoritative external
+  citation, and one short attributed quote (<15 words) are the highest-yield citation levers (Princeton
+  GEO study). Prefer a *proprietary* first-party number (usage stats, failure rates, median sizes) over
+  a third-party one — never invent it; use a `[VERIFY: …]` placeholder for the author. Being redundant
+  with your own docs loses the citation, so be the unique or most specific source for at least one
+  claim. See `references/seo-geo.md`.
 - **Metadata.** Title and meta description lead with the **entity + the job**, not an adjective
   ("How to handle file uploads in Django with Uploadcare", not "Powerful file handling made easy").
 - **Structured data.** Where the platform supports it, recommend HowTo / FAQPage / Article JSON-LD —
@@ -173,8 +229,16 @@ losing the voice. Apply these by default; for a post explicitly meant to rank or
   you're live"). Recap *this* post's specifics.
 - **Em-dash overuse** — convert most to periods, commas, or colons.
 - **Buzzwords/hype:** cutting-edge, next-gen, seamless (filler), supercharge, unleash, "the best."
-- **Code blocks with no following explanation** — the biggest tell of all.
+- **In a code-sample tutorial: code blocks with no following explanation.**
+- **In a UI/config tutorial: faking it as a code-sample tutorial** — dumping node settings as a JSON
+  object and bolting on a "The code above:" breakdown, instead of numbered click-steps and screenshots.
+  Don't force the code-breakdown habit where there's no real code.
 - **First-person singular** and breathless self-promotion.
+- **Defining what the audience already knows** (presigned URL, transcoding, CDN for a developer
+  reader). Define only unfamiliar terms, once, in plain words.
+- **Fancy words where a plain one works** ("upkeep" for "maintenance").
+- **Customer names in every section, or quotes that weren't checked.** Use a few stories, put quotes in
+  blockquotes with an attribution line, and match each quote and figure to its source word for word.
 
 ## When editing an existing draft
 

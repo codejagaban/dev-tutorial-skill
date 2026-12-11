@@ -69,6 +69,52 @@ Example:
 
 Keep bullets to the parts that carry meaning. Bold the key identifier in each bullet.
 
+## UI / config-driven tutorials (n8n and similar)
+
+When the reader configures a tool instead of writing code, the author walks the interface with
+numbered steps and screenshots — not code blocks. Real example from the main n8n guide:
+
+> ### Configure the HTTP Request node
+>
+> To configure the HTTP Request node for uploading files to Uploadcare, follow these steps:
+>
+> 1. Click the **+** button to add a new node to your workflow.
+> 2. Search for the **HTTP Request** node and select it.
+> 3. Set the **HTTP Method** to `POST`.
+> 4. Set the **URL** to the Uploadcare upload endpoint: `https://upload.uploadcare.com/base/`.
+> 5. Toggle **Send Body** to `true` and select `Form-Data` as the **Body Content Type**.
+>
+> ![n8n HTTP Request node configured for Uploadcare upload](https://ucarecdn.com/PLACEHOLDER/config.png)
+>
+> ### Map the binary file
+>
+> 1. Under **Body Parameters**, add a parameter of type `n8n Binary File`.
+> 2. Set the **Name** to `file`.
+> 3. For **Input Data Field Name**, choose the binary property from the previous node.
+>
+> To confirm the mapping, check these details:
+>
+> - The parameter type is `n8n Binary File`.
+> - **Input Data Field Name** matches the binary property name from the previous node.
+
+Notes on the pattern:
+- Task sub-headings ("Configure the …", "Map the …", "Add required parameters", "Test the connection").
+- Numbered click-steps naming the exact field and value, with the UI labels in **bold** and values in
+  `code`.
+- A screenshot after each configuration block.
+- Code fences appear only for real artifacts — the response, an endpoint URL, an expression, a `curl`
+  command, the workflow export. Example: the upload response is shown as a code block, but the node
+  setup is steps, not a JSON dump:
+
+> You should receive a response containing the UUID of the uploaded file:
+>
+> ```json
+> { "file": "6ac598cf-2278-44b7-a5ad-345810b09017" }
+> ```
+
+- Light celebration on success: "If you see the UUID in the response, congratulations! You've uploaded
+  a file to Uploadcare using n8n."
+
 ## Transitions
 
 - "Next, create a function for making a new reservation called `makeReservation`:"

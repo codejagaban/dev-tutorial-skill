@@ -4,7 +4,7 @@ A Claude Skill for writing and editing developer-facing tutorials, how-to guides
 
 ## What it does
 
-The skill triggers whenever you ask Claude to draft, rewrite, edit, polish, "make it sound like me," or "SEO/GEO optimize" a developer tutorial, how-to, integration guide, getting-started doc, or technical blog post — even without the words "voice" or "style." It does **not** apply to reference API docs, marketing copy, changelogs, or non-technical prose.
+The skill triggers whenever you ask Claude to draft, rewrite, edit, polish, "make it sound like me," or "SEO/GEO optimize" a developer tutorial, how-to, integration guide, getting-started doc, or technical blog post — even without the words "voice" or "style." It also covers developer-facing decision and cost articles (build vs buy, choosing a service, TCO guides). It does **not** apply to reference API docs, marketing copy, changelogs, or non-technical prose.
 
 The signature habit it enforces is the **post-code explanation**: introduce a code block with a lead-in ending in a colon, then break it down in a short bulleted list ("The code above:").
 
@@ -17,7 +17,8 @@ dev-tutorial-voice/
 └── references/
     ├── voice-examples.md         # annotated examples of every pattern
     ├── google-style-wordlist.md  # Google word list + editorial rules
-    └── seo-geo.md                # answer-first / entity / information-gain techniques
+    ├── seo-geo.md                # answer-first / entity / information-gain techniques
+    └── decision-articles.md      # build vs buy, comparison, and cost articles
 ```
 
 The unpacked folder is committed so the skill is readable, diffable, and reviewable via pull request directly on GitHub. The `.skill` file is the same content zipped, for one-step installs.
