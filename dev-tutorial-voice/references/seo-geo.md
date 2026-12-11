@@ -123,8 +123,8 @@ publishing/tech step, not prose — flag it as a recommendation rather than writ
 ## Freshness (for updates, not new posts)
 
 AI strongly prefers recent content — most cited pages were updated within ~12 months, and per-engine
-windows are tighter and differ (ChatGPT leans toward very recent content; Claude favors roughly the
-last ~10 weeks). Treat these as priors, not promises — don't claim universal results. When updating an
+windows are tighter and differ (ChatGPT leans toward very
+recent content). Treat these as priors, not promises — don't claim universal results. When updating an
 existing tutorial, add real new information (new data, corrected claims, new sub-topics) and bump the
 visible "last updated" date — don't just paraphrase, which AI detects as a superficial rewrite.
 
